@@ -1,0 +1,247 @@
+<!doctype html><html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="theme-color" content="#123e32"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>NEXA RP | شهر نقش‌آفرینی</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9bd9f4;color:white;font-family:Tahoma,Arial;touch-action:none}button,input,select{font:inherit}button{border:0;cursor:pointer}
+#world{position:fixed;inset:0}canvas{display:block}.glass{background:#102d27df;border:1px solid #ffffff44;backdrop-filter:blur(9px);border-radius:13px;box-shadow:0 6px 20px #0004}
+#home{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 18% 18%,#236a9a88,transparent 42%),radial-gradient(ellipse at 85% 78%,#563c9a77,transparent 40%),linear-gradient(145deg,#071426,#102b49 52%,#101b38)}
+#home:before{content:'✦        N E X A   C I T Y        ✦';position:absolute;top:10%;width:100%;text-align:center;color:#a8dfff;font-size:clamp(12px,3vw,19px);letter-spacing:4px;text-shadow:0 0 18px #42bfff88;pointer-events:none}
+#home:after{content:'🏙️     🚘     🌆';position:absolute;bottom:7%;width:100%;text-align:center;font-size:34px;filter:drop-shadow(0 5px 10px #0009);pointer-events:none}
+#home .card{position:relative;z-index:1;border:1px solid #79cfff77;background:linear-gradient(160deg,#142e4df5,#101b35f7);box-shadow:0 0 38px #39baff33,0 20px 60px #0009}
+#lobby{position:fixed;inset:0;z-index:9;display:none;background:radial-gradient(ellipse at 50% 48%,#285d80aa,transparent 48%),linear-gradient(145deg,#0b1c34ee,#142e4ddd 55%,#111b36f2);padding:14px}
+#lobby:before{content:'N E X A   R P   •   CITY LIFE';position:absolute;top:23%;width:100%;left:0;text-align:center;color:#b8e7ff99;font-size:clamp(12px,3vw,20px);letter-spacing:4px;text-shadow:0 0 16px #47baff66}
+.lobbybox{position:absolute;background:#102d27df;border:1px solid #ffffff55;backdrop-filter:blur(8px);border-radius:14px;padding:12px;box-shadow:0 8px 22px #0005;font-size:13px}
+#lobbyName{top:12px;left:12px}#lobbyCoins{top:12px;right:12px;color:#ffdf80}#lobbyId{top:43%;right:12px;direction:ltr}#lobbyJob{top:43%;left:12px}
+#lobbyStart{position:absolute;right:14px;bottom:22px;padding:17px 22px;border-radius:14px;background:linear-gradient(135deg,#65d6ff,#4389ed);color:#071d35;font-weight:bold;box-shadow:0 8px 22px #0007}
+.card{width:min(410px,100%);background:#102d27f2;border:1px solid #ffffff55;border-radius:22px;padding:22px;text-align:center;box-shadow:0 20px 60px #0008}.card h1{font-size:42px;color:#8ff0b2;margin:5px}.card p{font-size:12px;line-height:2;color:#c7e4d7}
+#homeName{position:absolute;top:12px;left:12px;font-size:11px}#homeId{font-size:10px;color:#c7e4d7;direction:ltr}#homeCoins{position:absolute;top:12px;right:12px;color:#ffdf80;font-size:13px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff14;color:white;margin:7px 0 12px}option{color:#19392d}
+#enter{width:100%;padding:15px;border-radius:12px;background:linear-gradient(135deg,#65d6ff,#4389ed);color:#071d35;font-weight:bold}
+#topL{position:fixed;z-index:5;top:10px;left:10px;display:none;flex-direction:column;gap:6px}#job,#admin{padding:9px 12px;color:white;font-size:12px}#admin{background:#163e32}
+#topR{position:fixed;z-index:5;top:10px;right:10px;display:none;padding:10px 13px;color:#ffdf80;font-weight:bold}
+#pad{position:fixed;z-index:5;bottom:10px;left:9px;width:116px;height:116px;display:none}.p{position:absolute;width:36px;height:36px;border-radius:9px;background:#102d27f2;color:white;border:1px solid #ffffff88;font-size:15px;touch-action:none;box-shadow:0 2px 7px #0005}#up{left:40px;top:0}#down{left:40px;bottom:0}#left{left:0;top:40px}#right{right:0;top:40px}
+#jump,#act{position:fixed;z-index:5;display:none;right:10px;border-radius:50%;width:48px;height:48px;font-weight:bold}
+#cameraControls{position:fixed;z-index:6;right:66px;bottom:calc(10px + env(safe-area-inset-bottom));display:none;gap:4px;flex-direction:row;align-items:center}
+.camBtn{width:32px;height:32px;border-radius:9px;background:#102d27f2;color:white;border:1px solid #ffffff88;font-size:14px}
+#cameraControls span{display:none}#jump{bottom:10px;background:#ffd36b;color:#243b2b;right:10px}#act{bottom:66px;width:48px;height:42px;border-radius:11px;background:#e45d50;color:white;font-size:10px}
+#chatBtn{position:static!important;inset:auto!important;display:block;padding:8px 6px;color:white;width:100%;min-width:0}#chat{position:fixed;z-index:12;right:10px;bottom:12px;width:min(218px,calc(100vw - 20px));height:148px;display:none;flex-direction:column;padding:8px;border-radius:12px}#chat b{font-size:11px!important}#log{font-size:10px;line-height:1.55}#msg{padding:7px;font-size:11px}#send{padding:6px 8px;font-size:11px}#log{flex:1;overflow:auto;font-size:11px;line-height:1.8}#chatrow{display:flex;gap:5px}#msg{min-width:0;flex:1;padding:9px;color:white}#send{background:#65d39a;color:#173b2c;border-radius:9px;padding:8px}
+.modalbg{position:fixed;z-index:20;inset:0;display:none;align-items:center;justify-content:center;padding:13px;background:#061b16cc}.modal{width:min(430px,100%);max-height:90vh;overflow:auto;background:#f3fbf5;color:#1b3d2e;border-radius:18px;padding:18px}.modal h2{color:#176442;margin:0 0 8px}.modal p{font-size:11px;line-height:1.8;color:#60786b}.modal input,.modal select{background:white;color:#1b3d2e;border-color:#cbded2}.primary,.soft{width:100%;padding:11px;border-radius:10px;margin-top:6px}.primary{background:#176d49;color:white}.soft{background:#e2eee6;color:#214534}.roles{display:grid;grid-template-columns:1fr 1fr;gap:7px}.role{padding:10px;border-radius:9px;background:#e3f0e7;color:#234b35;font-size:12px}.locked{background:#e6e8e7;color:#77827b}
+#extraControls{position:fixed;z-index:9;right:8px;top:82px;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:min(218px,calc(100vw - 16px));align-items:stretch;pointer-events:auto}#extraControls button{position:static!important;inset:auto!important;display:block;min-width:0;width:100%;min-height:34px;text-align:center;padding:6px 4px;border-radius:9px;background:#0d2b24f5;color:white;border:1px solid #ffffff88;font-size:clamp(9px,2.25vw,10px);box-shadow:0 3px 8px #0007;white-space:normal;line-height:1.2;pointer-events:auto}#topL{gap:5px}#driveBtn{right:10px!important;bottom:164px!important;padding:8px 10px!important;font-size:10px}#toast{position:fixed;z-index:50;top:18%;left:50%;transform:translateX(-50%);display:none;background:#102d27;padding:10px 14px;border-radius:11px;font-size:12px;max-width:90%;text-align:center}
+@media(min-width:700px){#pad{width:130px;height:130px}.p{width:40px;height:40px}#up,#down{left:45px}#left{top:45px}#right{top:45px}#extraControls{width:230px;top:82px}}@media(max-height:520px){#extraControls{top:76px;gap:4px;width:min(204px,calc(100vw - 16px))}#extraControls button{min-height:30px;padding:5px 3px;font-size:9px}#driveBtn{bottom:145px!important}#act{bottom:58px}#jump{bottom:8px}}
+
+/* NEXA RP 1.11: separated touch controls */
+#extraControls{
+  position:fixed!important; z-index:9!important; top:78px!important; right:10px!important;
+  left:auto!important; width:min(190px,calc(100vw - 20px))!important;
+  display:none; grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important; align-items:stretch!important; padding:0!important;
+}
+#extraControls button{
+  position:relative!important; inset:auto!important; width:100%!important; min-width:0!important;
+  min-height:36px!important; height:auto!important; margin:0!important; padding:6px 3px!important;
+  border-radius:9px!important; font-size:clamp(9px,2.1vw,10px)!important;
+  line-height:1.25!important; white-space:normal!important; overflow-wrap:anywhere!important;
+  box-shadow:0 2px 6px #0006!important; transform:none!important;
+}
+/* Four separate action keys in a compact 2-by-2 cluster at bottom-right. */
+#jump,#act,#driveBtn,
+#jump{right:10px!important; bottom:10px!important; border-radius:10px!important; background:#ffd36b!important;color:#243b2b!important}
+#act{right:64px!important; bottom:10px!important; border-radius:10px!important; background:#e45d50!important;color:white!important}
+
+#driveBtn{right:64px!important; bottom:60px!important; background:#2769b5!important;color:white!important}
+#cameraControls{right:10px!important; bottom:110px!important; z-index:6!important; gap:4px!important}
+#cameraControls .camBtn{width:28px!important;height:28px!important;font-size:12px!important}
+@media(max-height:520px){
+ #extraControls{top:72px!important;width:min(176px,calc(100vw - 20px))!important;gap:5px!important}
+ #extraControls button{min-height:31px!important;font-size:9px!important;padding:4px 2px!important}
+ #jump,#act,#driveBtn,
+ #jump{right:8px!important;bottom:8px!important}
+ #act{right:56px!important;bottom:8px!important}
+ 
+ #driveBtn{right:56px!important;bottom:50px!important}
+ #cameraControls{right:8px!important;bottom:92px!important}
+}
+
+#navHud{pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mapBg .modal{width:min(460px,100%)}
+#home .card h1{color:#79d8ff;text-shadow:0 0 18px #37baff55}#enter{box-shadow:0 6px 18px #238bd866}#lobbyStart{box-shadow:0 8px 24px #0008,0 0 18px #43bfff33}
+</style></head><body>
+<div id="world"></div>
+<div id="home"><div class="card"><div style="font-size:48px;filter:drop-shadow(0 5px 12px #48bfff66)">🏙️</div><h1>NEXA RP</h1><b>شهر نقش‌آفرینی</b><p>برای ورود به شهر، نام خود را بنویسید.</p><input id="nameInput" maxlength="20" placeholder="نام خود را بنویسید"><button id="enter">ادامه ▶</button><p>نسخه ۱.۱۶ • سازنده: حسن قلاوندی</p></div></div>
+<div id="lobby"><div id="lobbyName" class="lobbybox">👤 <b id="lName">بازیکن</b></div><div id="lobbyCoins" class="lobbybox">🪙 <b id="lCoins">۵۰۰</b></div><div id="lobbyId" class="lobbybox">شناسه: <b id="lId">NX-000000</b></div><div id="lobbyJob" class="lobbybox">💼 شغل: <b id="lJob">شهروند</b></div><div style="position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:82px;filter:drop-shadow(0 8px 14px #0009)">🏙️</div><button id="lobbyStart">شروع بازی 🎮</button></div>
+<div id="topL"><div id="job" class="glass">💼 شغل: شهروند</div></div><div id="topR" class="glass">🪙 <span id="coins">۵۰۰</span></div>
+<div id="extraControls"><button id="profileBtn">👤 اطلاعات من</button><button id="admin">🛡 پنل مدیریت</button><button id="mapBtn">🗺 نقشه شهر</button><button id="navBtn">🧭 مسیریابی</button><button id="chatBtn">💬 چت شهر</button><button id="shopBtn">🚗 فروشگاه خودرو</button></div>
+<div id="pad"><button class="p" id="up" data-k="w">▲</button><button class="p" id="down" data-k="s">▼</button><button class="p" id="left" data-k="a">◀</button><button class="p" id="right" data-k="d">▶</button></div>
+<button id="act">تعامل</button><button id="driveBtn" style="position:fixed;z-index:5;display:none;right:14px;bottom:158px;padding:12px 14px;border-radius:12px;background:#2769b5;color:white;font-weight:bold">سوار وسیله</button><div id="cameraControls"><button class="camBtn" id="camRight">↻</button><span>چرخش دوربین</span><button class="camBtn" id="camLeft">↺</button></div><button id="jump">پرش</button>
+<div id="chat" class="glass"><b style="font-size:12px">گفت‌وگوی شهر</b><div id="log">سیستم: به NEXA RP خوش آمدی!</div><div id="chatrow"><input id="msg" placeholder="پیام..." maxlength="160"><button id="send">ارسال</button></div></div>
+<div class="modalbg" id="jobsBg"><div class="modal"><h2>انتخاب شغل</h2><p>شغل‌های ویژه فقط با پنل مدیریت واگذار می‌شوند.</p><div class="roles" id="roles"></div><button class="soft" id="jobsClose">بستن</button></div></div>
+<div class="modalbg" id="adminBg"><div class="modal"><h2>🛡 مرکز مدیریت NEXA RP</h2><p>پنل محلی آزمایشی. برای مدیریت واقعی بازیکنان مختلف باید بازی به سرور و پایگاه داده متصل شود؛ رمز داخل HTML امنیت واقعی ایجاد نمی‌کند.</p><div id="loginAdmin"><label>رمز مدیریت</label><input id="pass" type="password" placeholder="رمز مدیر"><button class="primary" id="adminLogin">ورود به مدیریت</button></div><div id="adminTools" style="display:none"><label>شناسه بازیکن</label><input id="target" placeholder="NX-123456"><label>تغییر سکه (+ یا -)</label><input id="delta" type="number" placeholder="مثلاً 1000"><button class="primary" id="addCoins">ثبت تغییر سکه</button><label>واگذاری شغل ویژه</label><select id="special"><option>سازنده</option><option>ناظر</option><option>بازرس</option><option>بازرس ویژه</option></select><button class="primary" id="giveRole">واگذاری شغل</button><button class="primary" id="giveTool">دادن ابزار انرژی کارتونی</button><label>وسیله نقلیه</label><select id="vehicleSelect"></select><button class="primary" id="giveVehicle">دادن خودرو یا موتور</button><label>رمز جدید مدیریت</label><input id="newPass" type="password" placeholder="حداقل ۶ نویسه"><button class="primary" id="changePass">تغییر رمز</button><p id="adminStatus"></p><button class="soft" id="logout">خروج مدیر</button></div><button class="soft" id="adminClose">بستن</button></div></div>
+
+<div class="modalbg" id="mapBg"><div class="modal"><h2>🗺 نقشه شهر NEXA</h2><canvas id="cityMap" width="600" height="600" style="width:100%;height:auto;border-radius:12px;background:#dcebdc;border:1px solid #aac6b2;touch-action:manipulation"></canvas><div id="mapDestinations" class="roles" style="margin-top:9px"></div><button class="soft" id="mapClose">بستن نقشه</button></div></div>
+<div id="odoHud" class="glass" style="position:fixed;z-index:8;display:none;right:10px;bottom:112px;padding:8px 11px;color:#fff;font-size:12px">کیلومتر: ۰.۰</div><div id="navHud" class="glass" style="position:fixed;z-index:8;display:none;left:50%;top:12px;transform:translateX(-50%);padding:8px 12px;color:white;font-size:12px;max-width:70vw;text-align:center"></div>
+<div class="modalbg" id="shopBg"><div class="modal"><h2>🚗 فروشگاه خودرو و موتور</h2><div id="vehicleList" class="roles"></div><button class="soft" id="shopClose">بستن</button></div></div>
+<div class="modalbg" id="profileBg"><div class="modal"><h2>👤 پرونده بازیکن</h2><div id="profileInfo"></div><button class="soft" id="profileClose">بستن</button></div></div><div id="onlineStatus" class="glass" style="position:fixed;z-index:8;top:10px;left:50%;transform:translateX(-50%);padding:6px 10px;font-size:11px;color:#ffe08a">اتصال به سرور: در حال اتصال…</div><div id="toast"></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { io } from 'https://cdn.socket.io/4.8.1/socket.io.esm.min.js';
+const socket = io({ autoConnect: true, transports: ['websocket','polling'] });
+const remotePlayers = new Map(); let lastNetSync = 0, onlineJoined = false;
+const vehicleSelect=document.getElementById('vehicleSelect'),adminStatus=document.getElementById('adminStatus'),newPass=document.getElementById('newPass'),target=document.getElementById('target'),shopBg=document.getElementById('shopBg'),vehicleList=document.getElementById('vehicleList'),profileInfo=document.getElementById('profileInfo'),profileBg=document.getElementById('profileBg');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bd9f4);scene.fog=new THREE.Fog(0x9bd9f4,45,140);
+const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,220),renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;document.getElementById('world').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xeafff0,0x55714d,2));let sun=new THREE.DirectionalLight(0xfff0d7,2);sun.position.set(-25,40,20);sun.castShadow=true;scene.add(sun);
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.86});
+function box(w,h,d,m,x,y,z,parent=scene){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+box(260,.2,260,M(0x69b96c),0,-.2,0);
+box(12,.05,230,M(0x5d686a),0,-.05,0);box(230,.05,12,M(0x5d686a),0,-.04,0);
+for(let i=-70;i<70;i+=8){box(1.7,.03,.12,M(0xf4f5ed),i,.01,0);box(.12,.03,1.7,M(0xf4f5ed),0,.01,i)}
+function building(x,z,w,d,h,color,label){
+ const base=M(color),trim=M(0xf4e7c9),glass=M(0x75b9d0),dark=M(0x28463d),roof=M(label==='بیمارستان'?0x668d91:label==='پلیس'?0x254f83:label==='آتش‌نشانی'?0xb84d35:label==='بانک'?0x9b7a3d:0x9b6244);
+ box(w+.55,.28,d+.55,trim,x,.14,z);box(w,h,d,base,x,h/2,z);
+ // نوارهای معماری و قاب‌های پنجره
+ box(w+.12,.22,d+.12,trim,x,h-.18,z);box(w+.12,.18,d+.12,trim,x,.42,z);
+ for(let xx=-w/2+1.15;xx<w/2-.45;xx+=Math.max(1.7,w/4)){
+   for(let yy=1.65;yy<h-.65;yy+=1.65){box(.92,.9,.13,dark,x+xx,yy,z-d/2-.07);box(.72,.7,.035,glass,x+xx,yy,z-d/2-.15);box(.06,.98,.05,trim,x+xx,yy,z-d/2-.19);box(.98,.06,.05,trim,x+xx,yy,z-d/2-.19)}
+ }
+ // ورودی مرکزی با سایبان و ستون‌ها
+ box(1.55,2.25,.18,dark,x,.0+1.12,z-d/2-.14);box(1.25,1.95,.08,glass,x,1.1,z-d/2-.25);box(2.2,.2,.65,roof,x,2.35,z-d/2-.42);
+ for(let px of [-.95,.95])box(.16,2.35,.2,trim,x+px,1.18,z-d/2-.4);
+ // سقف تخت با لبه و نشانه‌ی مخصوص هر ساختمان
+ box(w+.5,.25,d+.5,roof,x,h+.12,z);box(w*.72,.16,d*.55,trim,x,h+.32,z);
+ const c=document.createElement('canvas');c.width=512;c.height=128;const q=c.getContext('2d');q.fillStyle=label==='پلیس'?'#173e70':label==='بیمارستان'?'#287c78':label==='آتش‌نشانی'?'#a83f2d':label==='بانک'?'#76551e':'#315d3b';q.fillRect(0,0,512,128);q.strokeStyle='#f7e6b2';q.lineWidth=8;q.strokeRect(7,7,498,114);q.fillStyle='white';q.font='bold 58px Tahoma';q.textAlign='center';q.fillText(label==='پلیس'?'اداره پلیس':label==='مزرعه'?'کشاورزی':label,256,83);const sign=new THREE.Mesh(new THREE.PlaneGeometry(w*.86,.78),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));sign.position.set(x,h*.72,z-d/2-.31);scene.add(sign);
+ // برچسب شناور بزرگ بالای خود ساختمان برای شناسایی از دور
+ const lc=document.createElement('canvas');lc.width=640;lc.height=160;const lq=lc.getContext('2d');lq.fillStyle='rgba(8,28,44,.94)';lq.beginPath();lq.roundRect(8,8,624,144,28);lq.fill();lq.strokeStyle='#ffe08a';lq.lineWidth=8;lq.strokeRect(12,12,616,136);lq.fillStyle='#fff';lq.font='bold 66px Tahoma';lq.textAlign='center';lq.textBaseline='middle';lq.fillText(label==='پلیس'?'🚓 اداره پلیس':label==='بیمارستان'?'🏥 بیمارستان':label==='آتش‌نشانی'?'🚒 آتش‌نشانی':label==='مزرعه'?'🌾 کشاورزی':'🏦 بانک',320,82);const labelSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(lc),transparent:true,depthTest:false}));labelSprite.scale.set(8.5,2.1,1);labelSprite.position.set(x,h+2.4,z);scene.add(labelSprite);
+ // جزئیات اختصاصی هر مرکز برای تشخیص سریع از دور
+ const front=z-d/2-.52;
+ if(label==='پلیس'){
+   box(1.35,.95,.16,M(0xf0c84b),x, h-.95,front-.05);
+   box(w*.72,.22,.85,M(0x244d86),x,h+.55,z);
+   box(2.1,.18,.35,M(0x4aa5e8),x-2.2,h+.68,z);box(2.1,.18,.35,M(0xd94b4b),x+2.2,h+.68,z);
+   const star=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.09,5),M(0x244d86));star.rotation.y=Math.PI/5;star.position.set(x,h-.95,front-.14);scene.add(star);
+   box(w+.9,.16,.5,M(0x244d86),x,.16,z-d/2-.8);
+ }else if(label==='بیمارستان'){
+   box(.42,1.35,.16,M(0xd94a4a),x,h-.95,front-.05);box(1.25,.42,.16,M(0xd94a4a),x,h-.95,front-.06);
+   box(2.4,.16,.55,M(0x287c78),x,.16,z-d/2-.8);
+ }else if(label==='آتش‌نشانی'){
+   box(w*.62,2.45,.22,M(0x873728),x,1.35,front-.08);
+   box(w*.52,2.2,.08,M(0xe8c9a2),x,1.25,front-.2);
+   box(1.2,.22,.25,M(0xffd36b),x,h-.7,front-.12);
+ }else if(label==='بانک'){
+   box(2.4,2.2,.2,M(0x80602b),x,1.15,front-.08);
+   box(3.2,.28,.7,M(0xf0d58b),x,2.45,front-.15);
+   for(let cx of [-3.8,-1.9,0,1.9,3.8]){let col=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,2.3,12),M(0xf0dfb5));col.position.set(x+cx,1.25,front-.3);scene.add(col)}
+ }else if(label==='مزرعه'){
+   box(2.2,2.2,.2,M(0x8c6339),x+w*.29,1.15,front-.08);
+   let silo=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,3.8,12),M(0xd9d8bd));silo.position.set(x+w*.58,1.9,z+d*.25);scene.add(silo);
+   let cap=new THREE.Mesh(new THREE.ConeGeometry(1.12,.8,12),M(0xb34e37));cap.position.set(x+w*.58,4.2,z+d*.25);scene.add(cap);
+ }
+ for(let px of [-1.35,1.35]){box(.12,.42,.12,M(0xffd66e),x+px,2.75,z-d/2-.48)}
+}
+// مراکز شهر با فاصله‌های تازه و بدون خانه یا درخت تزئینی
+building(-38,-22,15,12,8,0xb9cfe5,'پلیس');
+building(38,-22,14,12,7,0xe5f0ed,'بیمارستان');
+building(-38,32,16,13,6,0xe6b8a8,'آتش‌نشانی');
+building(38,32,16,13,4,0xb6cf8a,'مزرعه');
+building(0,-52,16,12,7,0xd7c9a4,'بانک');
+// اداره کارمندان در ساختمان بانک؛ زمین کشاورزی فقط در محدوده مزرعه
+box(20,.08,16,M(0x91663c),38,.03,45);
+for(let row=0;row<6;row++){
+  box(15,.07,.72,M(0x6f4a2d),38,.12,38+row*1.75);
+  for(let col=0;col<12;col++){
+    let crop=new THREE.Group();crop.position.set(31+col*1.25,.18,38+row*1.75);scene.add(crop);
+    let stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.48,6),M(0x347a3d));stem.position.y=.24;crop.add(stem);
+    for(let side of [-1,1]){let leaf=new THREE.Mesh(new THREE.SphereGeometry(.16,8,6),M(0x56a84d));leaf.scale.set(1.5,.45,.65);leaf.position.set(side*.13,.3,0);crop.add(leaf)}
+  }
+}
+
+
+const player=new THREE.Group();scene.add(player);const skin=M(0xe9b58e);
+function part(g,m,x,y,z){return box(0,0,0,m,0,0,0,player)}
+function shape(geo,m,x,y,z){let o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;player.add(o);return o}
+// اسکین تازه: ماجراجوی شهری با هودی فیروزه‌ای، شلوار تیره و کلاه لبه‌دار
+shape(new THREE.CapsuleGeometry(.39,.7,6,14),M(0x13a6a0),0,1.18,0);
+shape(new THREE.BoxGeometry(.48,.16,.13),M(0xf4c84b),0,1.35,.355);
+shape(new THREE.SphereGeometry(.37,22,18),skin,0,2.08,.025);
+shape(new THREE.SphereGeometry(.385,20,12,0,Math.PI*2,0,Math.PI*.56),M(0x302a43),0,2.27,-.015);
+shape(new THREE.BoxGeometry(.88,.1,.58),M(0x13a6a0),0,2.3,.04);
+for(let x of [-.135,.135]){shape(new THREE.SphereGeometry(.078,12,10),M(0xffffff),x,2.08,.35);shape(new THREE.SphereGeometry(.041,10,8),M(0x202c38),x,2.08,.405);shape(new THREE.SphereGeometry(.018,8,6),M(0xffffff),x-.012,2.095,.44)}
+shape(new THREE.SphereGeometry(.075,10,8),M(0xd99878),0,1.99,.37);
+shape(new THREE.TorusGeometry(.105,.022,6,16,Math.PI),M(0x8b463d),0,1.92,.36).rotation.z=Math.PI;
+shape(new THREE.SphereGeometry(.09,10,8),skin,-.37,2.04,0);shape(new THREE.SphereGeometry(.09,10,8),skin,.37,2.04,0);
+shape(new THREE.BoxGeometry(.38,.48,.2),M(0x263b50),0,1.22,-.34);
+shape(new THREE.BoxGeometry(.48,.12,.13),M(0xf4c84b),0,.87,.02);
+let legs=[];for(let x of [-.17,.17]){let l=shape(new THREE.CapsuleGeometry(.14,.46,5,9),M(0x29354a),x,.43,0);shape(new THREE.BoxGeometry(.3,.14,.4),M(0xf0eee7),x,.13,.12);legs.push(l)}
+let arms=[];for(let x of [-.45,.45]){let a=shape(new THREE.CapsuleGeometry(.12,.48,5,9),M(0x13a6a0),x,1.25,0);a.rotation.z=x<0?-.12:.12;arms.push(a)}
+player.position.set(0,0,8);
+let myVehicle=null,driving=false;function makeVehicle(name){if(myVehicle)scene.remove(myVehicle);let bike=bikes.includes(name),g=new THREE.Group();g.name='myVehicle';let palette={'پراید':0xd94b42,'پژو ۲۰۶':0x3c83c9,'پژو ۴۰۵':0xadb5bd,'پژو پارس':0x263e66,'سمند':0x287a61,'سمند سورن':0x4c5d78,'دنا':0x8c4a9d,'پژو ۲۰۷':0xe1b84d,'تویوتا کرولا':0xeeeeea,'BMW سری ۳':0x222831,'شاسی‌بلند خارجی':0x394b42};let spec={'پراید':[1.62,.58,2.65,1.18],'پژو ۲۰۶':[1.7,.64,2.72,1.2],'پژو ۴۰۵':[1.78,.65,3.18,1.3],'پژو پارس':[1.8,.67,3.25,1.32],'سمند':[1.8,.67,3.22,1.3],'سمند سورن':[1.82,.7,3.3,1.35],'دنا':[1.84,.72,3.25,1.36],'پژو ۲۰۷':[1.72,.67,2.82,1.25],'تویوتا کرولا':[1.82,.68,3.12,1.34],'BMW سری ۳':[1.86,.7,3.18,1.38],'شاسی‌بلند خارجی':[1.98,.86,3.35,1.52]};let dims=spec[name]||[1.75,.62,3.15,1.32];let paint=M(bike?0x2868b5:(palette[name]||0xd43e35));let body=box(bike?.48:dims[0],bike?.48:dims[1],bike?1.65:dims[2],paint,0,bike?.82:.72,0,g);if(bike){let wheelMat=M(0x171717);for(let z of [-.62,.62]){let w=new THREE.Mesh(new THREE.TorusGeometry(.25,.07,8,16),wheelMat);w.rotation.y=Math.PI/2;w.position.set(0,.27,z);g.add(w)}let seat=box(.34,.16,.55,M(0x222222),0,1.15,-.08,g);let handle=box(.65,.07,.08,M(0x777777),0,1.22,.65,g)}else{let roofY=.72+dims[1]+.28;box(dims[0]*.78,dims[1]+.12,dims[2]*.43,M(0x9bd9f4),0,roofY,-.12,g);box(dims[0]*.8,.09,.12,M(0x26323b),0,roofY+dims[1]*.58,dims[2]*.25,g);let wm=M(0x171717);let axle=dims[2]*.31;for(let x of [-dims[0]*.52,dims[0]*.52])for(let z of [-axle,axle]){let w=new THREE.Mesh(new THREE.CylinderGeometry(name==='شاسی‌بلند خارجی'?.34:.28,name==='شاسی‌بلند خارجی'?.34:.28,.16,16),wm);w.rotation.z=Math.PI/2;w.position.set(x,.32,z);g.add(w)}let frontGlass=box(dims[0]*.62,.42,.045,M(0x324d5b),0,roofY-.03,dims[2]*.16,g);frontGlass.rotation.x=-.25;let rear=box(dims[0]*.58,.36,.045,M(0x324d5b),0,roofY-.05,-dims[2]*.25,g);rear.rotation.x=.25;box(.18,.12,.08,M(0xffe6a1),-dims[0]*.4,.78,dims[2]*.49,g);box(.18,.12,.08,M(0xffe6a1),dims[0]*.4,.78,dims[2]*.49,g)}g.position.copy(saved?.vehiclePosition?new THREE.Vector3(saved.vehiclePosition.x,saved.vehiclePosition.y,saved.vehiclePosition.z):player.position.clone().add(new THREE.Vector3(2,0,1)));scene.add(g);myVehicle=g;return g}
+const held=new THREE.Group();player.add(held);const bucket=new THREE.Mesh(new THREE.CylinderGeometry(.22,.17,.38,12),M(0x4d9dd0));bucket.position.set(.62,1.2,.18);bucket.visible=false;held.add(bucket);
+let fires=[];function fire(x,z){let g=new THREE.Group();scene.add(g);g.position.set(x,.5,z);for(let i=0;i<5;i++){let f=new THREE.Mesh(new THREE.ConeGeometry(.3+Math.random()*.18,1.3,7),M(i%2?0xff7b22:0xffd23e));f.position.set((Math.random()-.5)*.4,Math.random()*.5,0);g.add(f)}fires.push({g,x,z,out:false})}fire(-52,22);fire(49,43);
+const destinations=[{name:'اداره پلیس',x:-38,z:-22,color:'#24558b',icon:'🚓'},{name:'بیمارستان',x:38,z:-22,color:'#2a8b86',icon:'🏥'},{name:'آتش‌نشانی',x:-38,z:32,color:'#c94c3e',icon:'🚒'},{name:'مزرعه کشاورزی',x:38,z:32,color:'#4b8c43',icon:'🌾'},{name:'بانک',x:0,z:-52,color:'#9b7a3d',icon:'🏦'}];
+let navTarget=null;let routeLine=null;
+function setDestination(d){navTarget=d;document.getElementById('navHud').style.display='block';document.getElementById('navHud').textContent='🧭 مقصد: '+d.name;document.getElementById('mapBg').style.display='none';toast('مسیریابی به '+d.name+' فعال شد.');}
+function drawMap(){const c=document.getElementById('cityMap');if(!c)return;const ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#dcebdc';ctx.fillRect(0,0,w,h);const sx=x=>w/2+x*2.65,sy=z=>h/2+z*2.65;ctx.strokeStyle='#c2d4c8';ctx.lineWidth=1;for(let k=-100;k<=100;k+=20){ctx.beginPath();ctx.moveTo(sx(k),0);ctx.lineTo(sx(k),h);ctx.stroke();ctx.beginPath();ctx.moveTo(0,sy(k));ctx.lineTo(w,sy(k));ctx.stroke();}
+ctx.strokeStyle='#aeb8b3';ctx.lineWidth=30;ctx.beginPath();ctx.moveTo(sx(-115),sy(0));ctx.lineTo(sx(115),sy(0));ctx.moveTo(sx(0),sy(-115));ctx.lineTo(sx(0),sy(115));ctx.stroke();ctx.strokeStyle='#f8f6df';ctx.lineWidth=2;ctx.setLineDash([12,10]);ctx.beginPath();ctx.moveTo(sx(-115),sy(0));ctx.lineTo(sx(115),sy(0));ctx.moveTo(sx(0),sy(-115));ctx.lineTo(sx(0),sy(115));ctx.stroke();ctx.setLineDash([]);
+for(const d of destinations){ctx.fillStyle=d.color;ctx.fillRect(sx(d.x)-24,sy(d.z)-18,48,36);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.strokeRect(sx(d.x)-24,sy(d.z)-18,48,36);ctx.fillStyle='#152a25';ctx.font='bold 17px Tahoma';ctx.textAlign='center';ctx.fillText(d.icon,sx(d.x),sy(d.z)+6);ctx.font='bold 13px Tahoma';ctx.fillText(d.name,sx(d.x),sy(d.z)+34)}
+if(navTarget){ctx.strokeStyle='#e34f42';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(sx(player.position.x),sy(player.position.z));ctx.lineTo(sx(navTarget.x),sy(navTarget.z));ctx.stroke()}
+ctx.fillStyle='#1759d1';ctx.beginPath();ctx.arc(sx(player.position.x),sy(player.position.z),11,0,Math.PI*2);ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#173b2c';ctx.font='bold 14px Tahoma';ctx.fillText('تو',sx(player.position.x),sy(player.position.z)-18);
+}
+function openMap(){drawMap();document.getElementById('mapBg').style.display='flex'}
+document.getElementById('mapBtn').onclick=openMap;document.getElementById('navBtn').onclick=()=>{openMap();toast('برای مسیریابی، مقصد را از نقشه انتخاب کن.')};document.getElementById('mapClose').onclick=()=>document.getElementById('mapBg').style.display='none';
+const destBox=document.getElementById('mapDestinations');destinations.forEach(d=>{let b=document.createElement('button');b.className='role';b.textContent=d.icon+' '+d.name;b.onclick=()=>setDestination(d);destBox.appendChild(b)});
+let saved=null;try{saved=JSON.parse(localStorage.getItem('nexaRoleplay')||'null')}catch(err){localStorage.removeItem('nexaRoleplay')}let name='',id='',coins=500,job='شهروند',rank='-',specialTool=false,ownedVehicle='',seeds=0,started=false,keys={},jumpV=0,ground=true,adminOk=false,adminPassword=localStorage.getItem('nexaAdminPass')||'NEXA-ADMIN-2026',cameraAngle=saved?.cameraAngle??0,cameraPitch=saved?.cameraPitch??.38,dragging=false,lastPointerX=0,lastPointerY=0,planted=[];
+let chatHistory=saved?.chatHistory||[],vehicleKm=Number(saved?.vehicleKm||0);
+const tagCanvas=document.createElement('canvas');tagCanvas.width=768;tagCanvas.height=180;const tagCtx=tagCanvas.getContext('2d');const tagTexture=new THREE.CanvasTexture(tagCanvas);tagTexture.colorSpace=THREE.SRGBColorSpace;const nameTag=new THREE.Sprite(new THREE.SpriteMaterial({map:tagTexture,transparent:true,depthTest:false}));nameTag.scale.set(4.5,1.05,1);nameTag.position.set(0,3.15,0);player.add(nameTag);
+function refreshNameTag(){tagCtx.clearRect(0,0,768,180);tagCtx.fillStyle='rgba(12,39,32,.88)';tagCtx.beginPath();tagCtx.roundRect(12,12,744,156,30);tagCtx.fill();tagCtx.strokeStyle='rgba(255,255,255,.75)';tagCtx.lineWidth=5;tagCtx.stroke();tagCtx.textAlign='center';tagCtx.direction='rtl';tagCtx.fillStyle='#fff';tagCtx.font='bold 47px Tahoma';tagCtx.fillText((name||'بازیکن')+'  •  '+job,384,76);tagCtx.fillStyle='#ffdf83';tagCtx.font='bold 38px Tahoma';tagCtx.fillText('شهروند شهر',384,129);tagTexture.needsUpdate=true}
+function refreshRank(){rank='-'}
+function rewardJob(){coins+=50;save();ui();toast('✅ مأموریت انجام شد؛ ۵۰ سکه دریافت کردی!')}
+const regular=['شهروند','پلیس','بیمارستان','آتش‌نشان','کشاورز','کارمند'],special=['سازنده','ناظر','بازرس','بازرس ویژه']; const cars=['پراید','پژو ۲۰۶','پژو ۴۰۵','پژو پارس','سمند','سمند سورن','دنا','پژو ۲۰۷','تویوتا کرولا','BMW سری ۳','شاسی‌بلند خارجی'],bikes=['موتور شهری','موتور ۱۲۵','موتور اسپرت','موتور سنگین']; const vehicles=[...cars,...bikes]; const vehiclePrice=v=>cars.includes(v)?(100000+(cars.indexOf(v)+1)*25000):(35000+(bikes.indexOf(v)+1)*15000);
+
+function save(){let pos=typeof player!=='undefined'?{x:player.position.x,y:player.position.y,z:player.position.z}:saved?.position||{x:0,y:0,z:8};let vpos=typeof myVehicle!=='undefined'&&myVehicle?{x:myVehicle.position.x,y:myVehicle.position.y,z:myVehicle.position.z}:saved?.vehiclePosition||null;localStorage.setItem('nexaRoleplay',JSON.stringify({name,id,coins,job,specialTool,ownedVehicle,seeds,position:pos,vehiclePosition:vpos,cameraAngle,cameraPitch,driving:!!driving,chatHistory,vehicleKm}))}function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2300)}
+function onlineLabel(t,color='#ffe08a'){const e=document.getElementById('onlineStatus');if(e){e.textContent=t;e.style.color=color}}
+function makeRemotePlayer(data){if(remotePlayers.has(data.socketId))return remotePlayers.get(data.socketId);const g=new THREE.Group();const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.85});const body=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.7,5,10),mat(0x398bc2));body.position.y=1.15;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.3,16,12),mat(0xe4b18b));head.position.y=2.0;g.add(head);const cv=document.createElement('canvas');cv.width=512;cv.height=100;const cx=cv.getContext('2d');cx.fillStyle='rgba(10,35,48,.85)';cx.fillRect(0,0,512,100);cx.fillStyle='white';cx.font='bold 42px Tahoma';cx.textAlign='center';cx.fillText(String(data.name||'بازیکن').slice(0,18),256,64);const tex=new THREE.CanvasTexture(cv);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));sp.scale.set(3.2,.65,1);sp.position.y=2.75;g.add(sp);g.position.set(Number(data.x)||0,0,Number(data.z)||0);scene.add(g);remotePlayers.set(data.socketId,g);return g}
+function updateRemote(data){if(!data||data.socketId===socket.id)return;const g=makeRemotePlayer(data);g.position.set(Number(data.x)||0,0,Number(data.z)||0);g.rotation.y=Number(data.rotation)||0}
+function removeRemote(socketId){const g=remotePlayers.get(socketId);if(g){scene.remove(g);remotePlayers.delete(socketId)}}
+socket.on('connect',()=>onlineLabel('اتصال به سرور برقرار شد؛ برای ورود به شهر شروع بازی را بزن.','#9ff0b2'));socket.on('disconnect',()=>{onlineJoined=false;onlineLabel('اتصال قطع شد؛ در حال تلاش برای اتصال…','#ffcf80')});socket.on('connect_error',()=>onlineLabel('سرور هنوز راه‌اندازی نشده یا در دسترس نیست.','#ffcf80'));socket.on('player-list',list=>{list.forEach(updateRemote)});socket.on('player-joined',updateRemote);socket.on('player-moved',updateRemote);socket.on('player-left',d=>removeRemote(d.socketId));socket.on('join-error',d=>{onlineJoined=false;toast(d.message||'ورود به سرور ممکن نشد.');onlineLabel('ورود به سرور ناموفق بود.','#ff8d8d')});socket.on('city-chat',d=>{if(d.socketId===socket.id)return;const log=document.getElementById('log');const row=document.createElement('div');row.textContent=(d.name||'بازیکن')+' ('+(d.job||'شهروند')+'): '+d.text;log.appendChild(row);log.scrollTop=log.scrollHeight});
+player.position.set(saved?.position?.x??0,saved?.position?.y??0,saved?.position?.z??8);
+function ui(){document.getElementById('job').textContent='💼 شغل: '+job;refreshNameTag();document.getElementById('coins').textContent=coins.toLocaleString('fa-IR');document.getElementById('act').textContent=job==='پلیس'?'گشت پلیس':job==='آتش‌نشان'?'سطل آب':job==='بیمارستان'?'درمان':job==='کارمند'?'دریافت حقوق':'تعامل';document.getElementById('driveBtn').style.display=ownedVehicle?'block':'none';document.getElementById('driveBtn').textContent=driving?'پیاده شدن':'سوار وسیله';document.getElementById('odoHud').textContent='🚗 کیلومتر: '+vehicleKm.toFixed(2)+' km';if(document.getElementById('lName')){document.getElementById('lName').textContent=name||'بازیکن';document.getElementById('lCoins').textContent=coins.toLocaleString('fa-IR');document.getElementById('lId').textContent=id||'NX-000000';document.getElementById('lJob').textContent=job}}
+if(saved?.ownedVehicle){ownedVehicle=saved.ownedVehicle;makeVehicle(ownedVehicle);if(saved?.driving){driving=false;player.visible=true}}
+function enter(n){name=n;id=saved?.name===n?saved.id:'NX-'+Math.floor(100000+Math.random()*900000);coins=saved?.name===n?saved.coins:500;job=saved?.name===n?saved.job:'شهروند';rank='-';specialTool=!!saved?.specialTool;ownedVehicle=saved?.ownedVehicle||'';seeds=saved?.seeds||0;save();ui();document.getElementById('home').style.display='none';document.getElementById('lobby').style.display='block';document.getElementById('lName').textContent=name;document.getElementById('lCoins').textContent=coins.toLocaleString('fa-IR');document.getElementById('lId').textContent=id;document.getElementById('lJob').textContent=job}
+document.getElementById('lobbyStart').onclick=()=>{if(!socket.connected){toast('هنوز به سرور وصل نشدی؛ چند لحظه صبر کن.');return}if(onlineJoined){beginCity();return}socket.emit('join-player',{name,id,job,x:player.position.x,z:player.position.z},(result)=>{if(!result||!result.ok){toast(result?.message||'ورود به سرور ممکن نشد.');return}onlineJoined=true;onlineLabel('آنلاین • '+result.count+'/10 بازیکن','#9ff0b2');beginCity()})};function beginCity(){document.getElementById('lobby').style.display='none';document.getElementById('topL').style.display='flex';document.getElementById('topR').style.display='block';document.getElementById('pad').style.display='block';document.getElementById('jump').style.display='block';document.getElementById('act').style.display='block';document.getElementById('cameraControls').style.display='none';document.getElementById('extraControls').style.display='grid';document.getElementById('chatBtn').style.display='block';started=true;if(ownedVehicle&&!myVehicle)makeVehicle(ownedVehicle);toast('به شهر آنلاین NEXA RP خوش آمدی!')}
+document.getElementById('enter').onclick=()=>{let n=document.getElementById('nameInput').value.trim();if(n)enter(n);else toast('نامت را وارد کن.')};
+if(saved?.name){document.getElementById('nameInput').value=saved.name;name=saved.name;id=saved.id;coins=saved.coins;ui()}
+document.getElementById('job').onclick=()=>{let el=document.getElementById('roles');el.innerHTML='';[...regular,...special].forEach(r=>{let b=document.createElement('button');b.className='role '+(special.includes(r)?'locked':'');b.textContent=(special.includes(r)?'🔒 ':'')+r;b.onclick=()=>{if(special.includes(r)){toast('این شغل فقط با پنل مدیریت واگذار می‌شود.');return}job=r;rank='-';save();ui();document.getElementById('jobsBg').style.display='none';toast('شغل تو: '+job)};el.appendChild(b)});document.getElementById('jobsBg').style.display='flex'};
+document.getElementById('jobsClose').onclick=()=>document.getElementById('jobsBg').style.display='none';
+document.getElementById('admin').onclick=()=>{document.getElementById('adminBg').style.display='flex';document.getElementById('loginAdmin').style.display=adminOk?'none':'block';document.getElementById('adminTools').style.display=adminOk?'block':'none';document.getElementById('target').value=id};
+document.getElementById('adminClose').onclick=()=>document.getElementById('adminBg').style.display='none';
+document.getElementById('adminLogin').onclick=()=>{if(document.getElementById('pass').value===adminPassword){adminOk=true;document.getElementById('loginAdmin').style.display='none';document.getElementById('adminTools').style.display='block';toast('ورود مدیر انجام شد.')}else toast('رمز اشتباه است.')};
+document.getElementById('logout').onclick=()=>{adminOk=false;document.getElementById('loginAdmin').style.display='block';document.getElementById('adminTools').style.display='none';document.getElementById('pass').value=''};
+document.getElementById('addCoins').onclick=()=>{if(!adminOk)return;if(document.getElementById('target').value.trim().toUpperCase()!==id){document.getElementById('adminStatus').textContent='شناسه در این نسخه محلی پیدا نشد.';return}coins=Math.max(0,coins+Number(document.getElementById('delta').value||0));save();ui();document.getElementById('adminStatus').textContent='موجودی جدید: '+coins+' سکه'};
+document.getElementById('giveRole').onclick=()=>{if(!adminOk)return;if(document.getElementById('target').value.trim().toUpperCase()!==id){document.getElementById('adminStatus').textContent='شناسه در این نسخه محلی پیدا نشد.';return}job=document.getElementById('special').value;save();ui();document.getElementById('adminStatus').textContent='سمت '+job+' واگذار شد.'};
+document.getElementById('vehicleSelect').innerHTML=vehicles.map(v=>`<option>${v}</option>`).join('');
+document.getElementById('giveTool').onclick=()=>{if(!adminOk)return;if(target.value.trim().toUpperCase()!==id){adminStatus.textContent='بازیکن پیدا نشد.';return}specialTool=true;save();adminStatus.textContent='ابزار انرژی کارتونی فعال شد.'};
+document.getElementById('giveVehicle').onclick=()=>{if(!adminOk)return;if(target.value.trim().toUpperCase()!==id){adminStatus.textContent='بازیکن پیدا نشد.';return}ownedVehicle=vehicleSelect.value;makeVehicle(ownedVehicle);save();ui();adminStatus.textContent='وسیله واگذار شد: '+ownedVehicle};
+document.getElementById('changePass').onclick=()=>{if(!adminOk)return;let p=newPass.value.trim();if(p.length<6){toast('رمز باید حداقل ۶ نویسه باشد.');return}adminPassword=p;localStorage.setItem('nexaAdminPass',p);newPass.value='';adminStatus.textContent='رمز مدیریت تغییر کرد.'};
+document.getElementById('shopBtn').onclick=()=>{vehicleList.innerHTML='';vehicles.forEach(v=>{let b=document.createElement('button');b.className='role';let price=vehiclePrice(v);b.textContent=(cars.includes(v)?'🚗 ':'🏍 ')+v+' • '+price.toLocaleString('fa-IR')+' سکه';b.onclick=()=>{if(coins<price){toast('سکه کافی نیست.');return}if(ownedVehicle){toast('در این نسخه فقط یک وسیله در گاراژ نگهداری می‌شود.');return}coins-=price;ownedVehicle=v;makeVehicle(v);save();ui();toast(v+' خریداری شد؛ دکمه «سوار وسیله» را بزن.');shopBg.style.display='none'};vehicleList.appendChild(b)});shopBg.style.display='flex'};
+document.getElementById('shopClose').onclick=()=>shopBg.style.display='none';
+document.getElementById('profileBtn').onclick=()=>{profileInfo.innerHTML=`شناسه: ${id}<br>نام: ${name}<br>شغل: ${job}<br>سکه: ${coins}<br>وسیله: ${ownedVehicle||'ندارد'}<br>کیلومتر وسیله: ${vehicleKm.toFixed(1)} km<br>ابزار ویژه: ${specialTool?'فعال':'ندارد'}<br>بذر: ${seeds}`;profileBg.style.display='flex'};
+document.getElementById('profileClose').onclick=()=>profileBg.style.display='none';document.getElementById('driveBtn').onclick=()=>{if(!ownedVehicle){toast('اول از فروشگاه وسیله بخر.');return}if(!myVehicle)makeVehicle(ownedVehicle);driving=!driving;if(driving){document.getElementById('odoHud').style.display='block';myVehicle.position.copy(player.position).add(new THREE.Vector3(0,0,0));if(bikes.includes(ownedVehicle)){player.visible=true;player.position.set(myVehicle.position.x,myVehicle.position.y+.38,myVehicle.position.z);player.rotation.y=myVehicle.rotation.y;legs[0].rotation.x=1.05;legs[1].rotation.x=1.05;arms[0].rotation.x=-.45;arms[1].rotation.x=-.45;toast('سوار '+ownedVehicle+' شدی؛ کاراکتر روی موتور قرار گرفت. با کلیدهای حرکت رانندگی کن.')}else{player.visible=false;toast('سوار '+ownedVehicle+' شدی؛ با کلیدهای حرکت رانندگی کن.')}}else{document.getElementById('odoHud').style.display='none';player.visible=true;player.position.copy(myVehicle.position).add(new THREE.Vector3(1.6,0,0));legs[0].rotation.x=0;legs[1].rotation.x=0;arms[0].rotation.x=0;arms[1].rotation.x=0;toast('از وسیله پیاده شدی.')}ui();save()};
+document.getElementById('chatBtn').onclick=()=>{let e=document.getElementById('chat');e.style.display=e.style.display==='flex'?'none':'flex'};
+function chat(){let i=document.getElementById('msg'),v=i.value.trim();if(!v)return;let entry={at:new Date().toLocaleString('fa-IR'),name,id,job,text:v};chatHistory.push(entry);chatHistory=chatHistory.slice(-300);if(socket.connected&&onlineJoined)socket.emit('city-chat',{text:v});let d=document.createElement('div');d.textContent=name+' ('+job+'): '+v;document.getElementById('log').appendChild(d);i.value='';save()}document.getElementById('send').onclick=chat;document.getElementById('msg').onkeydown=e=>{if(e.key==='Enter')chat()};
+addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;keys[e.key.toLowerCase()]=true;if(e.code==='Space'){e.preventDefault();jump()}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+document.querySelectorAll('[data-k]').forEach(b=>{let k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();keys[k]=true};['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+function jump(){if(ground){jumpV=special.includes(job)?18:7.5;ground=false}}document.getElementById('jump').onclick=jump;
+document.getElementById('camRight').onclick=()=>{cameraAngle+=Math.PI/8};document.getElementById('camLeft').onclick=()=>{cameraAngle-=Math.PI/8};
+renderer.domElement.addEventListener('pointerdown',e=>{if(!started)return;dragging=true;lastPointerX=e.clientX;lastPointerY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(!dragging)return;let dx=e.clientX-lastPointerX,dy=e.clientY-lastPointerY;cameraAngle-=dx*.006;cameraPitch=THREE.MathUtils.clamp(cameraPitch+dy*.004,.12,.85);lastPointerX=e.clientX;lastPointerY=e.clientY});
+renderer.domElement.addEventListener('pointerup',()=>dragging=false);renderer.domElement.addEventListener('pointercancel',()=>dragging=false);
+function action(){let fireNear=fires.find(f=>!f.out&&Math.hypot(player.position.x-f.x,player.position.z-f.z)<8);if(job==='پلیس'){if(Math.hypot(player.position.x+38,player.position.z+22)<13){rewardJob()}else toast('برای انجام گشت و دریافت پاداش به اداره پلیس برو.')}else if(job==='بیمارستان'){if(Math.hypot(player.position.x-38,player.position.z+22)<13){rewardJob()}else toast('برای انجام شیفت و دریافت پاداش به بیمارستان برو.')}else if(job==='آتش‌نشان'){if(fireNear){fireNear.out=true;fireNear.g.visible=false;toast('💦 آتش خاموش شد!');rewardJob()}else toast('به محل آتش‌سوزی نزدیک شو.')}else if(job==='کشاورز'){if(player.position.x>27&&player.position.x<49&&player.position.z>30&&player.position.z<55){if(seeds>0){seeds--;let sprout=new THREE.Mesh(new THREE.ConeGeometry(.25,.7,6),M(0x2d8d45));sprout.position.set(player.position.x,.4,player.position.z);scene.add(sprout);toast('دانه کاشته شد.');rewardJob()}else if(coins>=10){coins-=10;seeds+=3;toast('۳ بسته بذر خریدی؛ دوباره تعامل را بزن تا بکاری.')}else toast('برای خرید بذر ۱۰ سکه لازم داری.');save();ui()}else toast('به زمین کشاورزی برو.')}else if(job==='کارمند'){if(Math.hypot(player.position.x,player.position.z+52)<11){coins+=25;save();ui();toast('🏦 حقوق کارمندی ۲۵ سکه دریافت کردی.')}else toast('برای دریافت حقوق به بانک برو.')}else if(special.includes(job))toast('سرعت فوق‌العاده و پرش بلند فعال است؛ پرواز خودکار وجود ندارد.');else toast('برای مأموریت، یک شغل انتخاب کن.')}document.getElementById('act').onclick=action;
+
+function escapeHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const clock=new THREE.Clock();let walk=0,lastWildFire=0,saveTick=0;
+function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.035);if(started){saveTick+=dt;if(saveTick>1){saveTick=0;save()}lastNetSync+=dt;if(onlineJoined&&socket.connected&&lastNetSync>=.10){lastNetSync=0;socket.emit('player-move',{x:player.position.x,z:player.position.z,rotation:player.rotation.y,job});}bucket.visible=job==='آتش‌نشان';let f=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),s=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),v=new THREE.Vector3(s,0,-f);if(v.lengthSq()){v.normalize();v.applyAxisAngle(new THREE.Vector3(0,1,0),cameraAngle);if(driving&&myVehicle){myVehicle.position.addScaledVector(v,dt*15);vehicleKm+=(dt*15)/1000;document.getElementById('odoHud').textContent='🚗 کیلومتر: '+vehicleKm.toFixed(2)+' km';myVehicle.rotation.y=Math.atan2(v.x,v.z);if(bikes.includes(ownedVehicle)){player.visible=true;player.position.set(myVehicle.position.x,myVehicle.position.y+.38,myVehicle.position.z);player.rotation.y=myVehicle.rotation.y;legs[0].rotation.x=1.05;legs[1].rotation.x=1.05;arms[0].rotation.x=-.45;arms[1].rotation.x=-.45}else{player.position.copy(myVehicle.position);player.visible=false;player.rotation.y=myVehicle.rotation.y}}else{player.position.addScaledVector(v,dt*(special.includes(job)?23:5));player.rotation.y=Math.atan2(v.x,v.z);walk+=dt*10;legs[0].rotation.x=Math.sin(walk)*.6;legs[1].rotation.x=-Math.sin(walk)*.6;arms[0].rotation.x=-Math.sin(walk)*.4;arms[1].rotation.x=Math.sin(walk)*.4}}
+if(!ground){player.position.y+=jumpV*dt;jumpV-=(special.includes(job)?12:18)*dt;if(player.position.y<=0){player.position.y=0;jumpV=0;ground=true}}
+player.position.x=THREE.MathUtils.clamp(player.position.x,-75,75);player.position.z=THREE.MathUtils.clamp(player.position.z,-75,75);}
+if(navTarget){let dx=navTarget.x-player.position.x,dz=navTarget.z-player.position.z,dist=Math.hypot(dx,dz),bearing=Math.atan2(dx,dz)-cameraAngle;let arrows=['⬆️','↗️','➡️','↘️','⬇️','↙️','⬅️','↖️'];let arrow=arrows[(Math.round((((bearing%(Math.PI*2))+(Math.PI*2))%(Math.PI*2))/(Math.PI/4))%8)];document.getElementById('navHud').textContent=arrow+' '+navTarget.name+' • '+Math.round(dist)+' متر';if(dist<3){toast('به مقصد رسیدی: '+navTarget.name);navTarget=null;document.getElementById('navHud').style.display='none'}}if(document.getElementById('mapBg').style.display==='flex')drawMap();let look=new THREE.Vector3(player.position.x,player.position.y+1.35,player.position.z);let camDist=10,desiredCam=new THREE.Vector3(look.x+Math.sin(cameraAngle)*camDist,look.y+2.5+cameraPitch*5,look.z+Math.cos(cameraAngle)*camDist);camera.position.lerp(desiredCam,.12);camera.lookAt(look);renderer.render(scene,camera)}
+animate();addEventListener('beforeunload',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script></body></html>
